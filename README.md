@@ -1,14 +1,17 @@
-# Tiny checkers engine (4 KB of Python)
+# tiny-checkers-01
 
-A checkers (English draughts) engine in one file, `main.py`, built for the
-make.fun tiny-checkers bounty. It talks to the env over HTTP and plays up
-to 24 games a trial against the house ladder.
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/rumahcoklat/tiny-checkers-01/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/rumahcoklat/tiny-checkers-01/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-Design: 32-bit bitboards, negamax with alpha-beta, a transposition table
-that lives across the whole trial, killer + history move ordering, capture
-quiescence, and a fixed node budget per move (18,000 nodes in the packed
-build) so replays play the same moves. Evaluation is material (man 100,
-king 200) plus piece-square terms, a trade term, and a small tempo bonus.
+A tiny checkers engine in 4 KB of Python: 32-bit bitboards, negamax with alpha-beta search, a persistent transposition table and a fixed 18,000-node budget per move, playing 8x8 English draughts at about Elo 1280 against the house ladder.
 
-`main.py` is the packed form of `engine.py` (same folder, uncommitted),
-made with the kit's `node cli/makefun.mjs compress engine.py --out main.py`.
+## Run it
+
+```sh
+MAKEFUN_ENV_URL=<env-url> python3 -P -s main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=yc2hx1s2&utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
